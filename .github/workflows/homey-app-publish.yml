@@ -1,6 +1,8 @@
 name: Publish Homey App
 on:
   workflow_dispatch:
+  release:
+    types: [published]
 
 jobs:
   main:
@@ -14,6 +16,7 @@ jobs:
         id: publish
         with:
           personal_access_token: ${{ secrets.HOMEY_PAT }}
+          version: ${{ github.event.release.tag_name }}
 
       - name: URL
         run: |
