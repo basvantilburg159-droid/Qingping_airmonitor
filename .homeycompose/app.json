@@ -1,0 +1,30 @@
+{
+  "id": "com.qingping.airmonitor2",
+  "version": "1.1.1",
+  "compatibility": ">=12.4.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Qingping Airmonitor Lite"
+  },
+  "description": {
+    "en": "Add connectivity for the integration with Homey and Flows."
+  },
+  "brandColor": "#4AB1E8",
+  "category": [
+    "climate"
+  ],
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "icon": "/assets/icon.svg",
+  "author": {
+    "name": "Bas van Tilburg",
+    "email": "basvantilburg159@gmail.com"
+  }
+}

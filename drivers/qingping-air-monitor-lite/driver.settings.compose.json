@@ -1,0 +1,28 @@
+[
+  {
+    "id": "appKey",
+    "type": "text",
+    "label": {
+      "en": "Qingping App Key"
+    },
+    "hint": {
+      "en": "Create one on the Qingping Developer Platform."
+    },
+    "value": "",
+    "secure": true,
+    "required": true
+  },
+  {
+    "id": "appSecret",
+    "type": "text",
+    "label": {
+      "en": "Qingping App Secret"
+    },
+    "hint": {
+      "en": "This is only stored on your Homey."
+    },
+    "value": "",
+    "secure": true,
+    "required": true
+  }
+]

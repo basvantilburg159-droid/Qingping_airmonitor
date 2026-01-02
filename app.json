@@ -1,0 +1,963 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "com.qingping.airmonitor2",
+  "version": "1.1.1",
+  "compatibility": ">=12.4.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Qingping Airmonitor Lite"
+  },
+  "description": {
+    "en": "Add connectivity for the integration with Homey and Flows."
+  },
+  "brandColor": "#4AB1E8",
+  "category": [
+    "climate"
+  ],
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "icon": "/assets/icon.svg",
+  "author": {
+    "name": "Bas van Tilburg",
+    "email": "basvantilburg159@gmail.com"
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "temperature_above_threshold",
+        "title": {
+          "en": "Temperature rises above threshold"
+        },
+        "titleFormatted": {
+          "en": "Temperature rises above [[threshold]] degC"
+        },
+        "hint": {
+          "en": "Runs when the sensor temperature exceeds your configured limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (degC)"
+            },
+            "min": -40,
+            "max": 80,
+            "step": 0.5
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "Temperature (degC)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "temperature_below_threshold",
+        "title": {
+          "en": "Temperature drops below threshold"
+        },
+        "titleFormatted": {
+          "en": "Temperature drops below [[threshold]] degC"
+        },
+        "hint": {
+          "en": "Runs when the sensor temperature falls below your configured limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (degC)"
+            },
+            "min": -40,
+            "max": 80,
+            "step": 0.5
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "Temperature (degC)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "humidity_above_threshold",
+        "title": {
+          "en": "Humidity rises above threshold"
+        },
+        "titleFormatted": {
+          "en": "Humidity rises above [[threshold]]%"
+        },
+        "hint": {
+          "en": "Runs when the relative humidity is higher than your limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (%)"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "Humidity (%)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "humidity_below_threshold",
+        "title": {
+          "en": "Humidity drops below threshold"
+        },
+        "titleFormatted": {
+          "en": "Humidity drops below [[threshold]]%"
+        },
+        "hint": {
+          "en": "Runs when the relative humidity is lower than your limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (%)"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "Humidity (%)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "co2_above_threshold",
+        "title": {
+          "en": "CO2 rises above threshold"
+        },
+        "titleFormatted": {
+          "en": "CO2 rises above [[threshold]] ppm"
+        },
+        "hint": {
+          "en": "Runs when the measured CO2 level is higher than your limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (ppm)"
+            },
+            "min": 300,
+            "max": 5000,
+            "step": 50
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "CO2 (ppm)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "co2_below_threshold",
+        "title": {
+          "en": "CO2 drops below threshold"
+        },
+        "titleFormatted": {
+          "en": "CO2 drops below [[threshold]] ppm"
+        },
+        "hint": {
+          "en": "Runs when the measured CO2 level is lower than your limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (ppm)"
+            },
+            "min": 300,
+            "max": 5000,
+            "step": 50
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "CO2 (ppm)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pm25_above_threshold",
+        "title": {
+          "en": "PM2.5 rises above threshold"
+        },
+        "titleFormatted": {
+          "en": "PM2.5 rises above [[threshold]] ug/m3"
+        },
+        "hint": {
+          "en": "Runs when the PM2.5 concentration is higher than your limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (ug/m3)"
+            },
+            "min": 0,
+            "max": 1000,
+            "step": 5
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "PM2.5 (ug/m3)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pm25_below_threshold",
+        "title": {
+          "en": "PM2.5 drops below threshold"
+        },
+        "titleFormatted": {
+          "en": "PM2.5 drops below [[threshold]] ug/m3"
+        },
+        "hint": {
+          "en": "Runs when the PM2.5 concentration is lower than your limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (ug/m3)"
+            },
+            "min": 0,
+            "max": 1000,
+            "step": 5
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "PM2.5 (ug/m3)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pm10_above_threshold",
+        "title": {
+          "en": "PM10 rises above threshold"
+        },
+        "titleFormatted": {
+          "en": "PM10 rises above [[threshold]] ug/m3"
+        },
+        "hint": {
+          "en": "Runs when the PM10 concentration is higher than your limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (ug/m3)"
+            },
+            "min": 0,
+            "max": 1000,
+            "step": 5
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "PM10 (ug/m3)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pm10_below_threshold",
+        "title": {
+          "en": "PM10 drops below threshold"
+        },
+        "titleFormatted": {
+          "en": "PM10 drops below [[threshold]] ug/m3"
+        },
+        "hint": {
+          "en": "Runs when the PM10 concentration is lower than your limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (ug/m3)"
+            },
+            "min": 0,
+            "max": 1000,
+            "step": 5
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "PM10 (ug/m3)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "battery_above_threshold",
+        "title": {
+          "en": "Battery level rises above threshold"
+        },
+        "titleFormatted": {
+          "en": "Battery level rises above [[threshold]]%"
+        },
+        "hint": {
+          "en": "Runs when the reported battery level is higher than your limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (%)"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "Battery (%)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "battery_below_threshold",
+        "title": {
+          "en": "Battery level drops below threshold"
+        },
+        "titleFormatted": {
+          "en": "Battery level drops below [[threshold]]%"
+        },
+        "hint": {
+          "en": "Runs when the reported battery level is lower than your limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (%)"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "Battery (%)"
+            }
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "temperature_is_above",
+        "title": {
+          "en": "Temperature !{{is|isn't}} above threshold"
+        },
+        "titleFormatted": {
+          "en": "Temperature !{{is|isn't}} above [[threshold]] degC"
+        },
+        "hint": {
+          "en": "Checks if the sensor temperature is higher than your configured limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (degC)"
+            },
+            "min": -40,
+            "max": 80,
+            "step": 0.5
+          }
+        ]
+      },
+      {
+        "id": "temperature_is_below",
+        "title": {
+          "en": "Temperature !{{is|isn't}} below threshold"
+        },
+        "titleFormatted": {
+          "en": "Temperature !{{is|isn't}} below [[threshold]] degC"
+        },
+        "hint": {
+          "en": "Checks if the sensor temperature is lower than your configured limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (degC)"
+            },
+            "min": -40,
+            "max": 80,
+            "step": 0.5
+          }
+        ]
+      },
+      {
+        "id": "humidity_is_above",
+        "title": {
+          "en": "Humidity !{{is|isn't}} above threshold"
+        },
+        "titleFormatted": {
+          "en": "Humidity !{{is|isn't}} above [[threshold]]%"
+        },
+        "hint": {
+          "en": "Checks if the relative humidity is higher than your configured limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (%)"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "humidity_is_below",
+        "title": {
+          "en": "Humidity !{{is|isn't}} below threshold"
+        },
+        "titleFormatted": {
+          "en": "Humidity !{{is|isn't}} below [[threshold]]%"
+        },
+        "hint": {
+          "en": "Checks if the relative humidity is lower than your configured limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (%)"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "co2_is_above",
+        "title": {
+          "en": "CO2 !{{is|isn't}} above threshold"
+        },
+        "titleFormatted": {
+          "en": "CO2 !{{is|isn't}} above [[threshold]] ppm"
+        },
+        "hint": {
+          "en": "Checks if the CO2 level is higher than your configured limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (ppm)"
+            },
+            "min": 300,
+            "max": 5000,
+            "step": 50
+          }
+        ]
+      },
+      {
+        "id": "co2_is_below",
+        "title": {
+          "en": "CO2 !{{is|isn't}} below threshold"
+        },
+        "titleFormatted": {
+          "en": "CO2 !{{is|isn't}} below [[threshold]] ppm"
+        },
+        "hint": {
+          "en": "Checks if the CO2 level is lower than your configured limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (ppm)"
+            },
+            "min": 300,
+            "max": 5000,
+            "step": 50
+          }
+        ]
+      },
+      {
+        "id": "pm25_is_above",
+        "title": {
+          "en": "PM2.5 !{{is|isn't}} above threshold"
+        },
+        "titleFormatted": {
+          "en": "PM2.5 !{{is|isn't}} above [[threshold]] ug/m3"
+        },
+        "hint": {
+          "en": "Checks if the PM2.5 concentration is higher than your configured limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (ug/m3)"
+            },
+            "min": 0,
+            "max": 1000,
+            "step": 5
+          }
+        ]
+      },
+      {
+        "id": "pm25_is_below",
+        "title": {
+          "en": "PM2.5 !{{is|isn't}} below threshold"
+        },
+        "titleFormatted": {
+          "en": "PM2.5 !{{is|isn't}} below [[threshold]] ug/m3"
+        },
+        "hint": {
+          "en": "Checks if the PM2.5 concentration is lower than your configured limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (ug/m3)"
+            },
+            "min": 0,
+            "max": 1000,
+            "step": 5
+          }
+        ]
+      },
+      {
+        "id": "pm10_is_above",
+        "title": {
+          "en": "PM10 !{{is|isn't}} above threshold"
+        },
+        "titleFormatted": {
+          "en": "PM10 !{{is|isn't}} above [[threshold]] ug/m3"
+        },
+        "hint": {
+          "en": "Checks if the PM10 concentration is higher than your configured limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (ug/m3)"
+            },
+            "min": 0,
+            "max": 1000,
+            "step": 5
+          }
+        ]
+      },
+      {
+        "id": "pm10_is_below",
+        "title": {
+          "en": "PM10 !{{is|isn't}} below threshold"
+        },
+        "titleFormatted": {
+          "en": "PM10 !{{is|isn't}} below [[threshold]] ug/m3"
+        },
+        "hint": {
+          "en": "Checks if the PM10 concentration is lower than your configured limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (ug/m3)"
+            },
+            "min": 0,
+            "max": 1000,
+            "step": 5
+          }
+        ]
+      },
+      {
+        "id": "battery_is_above",
+        "title": {
+          "en": "Battery level !{{is|isn't}} above threshold"
+        },
+        "titleFormatted": {
+          "en": "Battery level !{{is|isn't}} above [[threshold]]%"
+        },
+        "hint": {
+          "en": "Checks if the reported battery level is higher than your configured limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (%)"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "battery_is_below",
+        "title": {
+          "en": "Battery level !{{is|isn't}} below threshold"
+        },
+        "titleFormatted": {
+          "en": "Battery level !{{is|isn't}} below [[threshold]]%"
+        },
+        "hint": {
+          "en": "Checks if the reported battery level is lower than your configured limit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=qingping-air-monitor-lite"
+          },
+          {
+            "name": "threshold",
+            "type": "number",
+            "title": {
+              "en": "Threshold (%)"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Qingping Air Monitor Lite"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "measure_temperature",
+        "measure_humidity",
+        "measure_co2",
+        "measure_pm10",
+        "measure_pm25",
+        "measure_battery"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/qingping-air-monitor-lite/assets/images/small.png",
+        "large": "/drivers/qingping-air-monitor-lite/assets/images/large.png"
+      },
+      "icon": "/drivers/qingping-air-monitor-lite/assets/icon.svg",
+      "energy": {
+        "batteries": [
+          "INTERNAL"
+        ]
+      },
+      "pair": [
+        {
+          "id": "login_credentials",
+          "template": "login_credentials",
+          "options": {
+            "title": {
+              "en": "Connect your Qingping account"
+            },
+            "usernameLabel": {
+              "en": "App Key"
+            },
+            "usernamePlaceholder": {
+              "en": ""
+            },
+            "passwordLabel": {
+              "en": "App Secret"
+            },
+            "passwordPlaceholder": {
+              "en": ""
+            },
+            "explanation": {
+              "en": "Find your App Key (format qp_XXXXXXXXXXXX) and Secret in the Qingping Developer Console."
+            }
+          },
+          "navigation": {
+            "next": "list_devices"
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "login_credentials"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices",
+          "navigation": {
+            "prev": "list_devices"
+          }
+        }
+      ],
+      "repair": [
+        {
+          "id": "login_credentials",
+          "template": "login_credentials",
+          "options": {
+            "title": {
+              "en": "Update Qingping credentials"
+            },
+            "usernameLabel": {
+              "en": "App Key"
+            },
+            "passwordLabel": {
+              "en": "App Secret"
+            }
+          }
+        }
+      ],
+      "id": "qingping-air-monitor-lite",
+      "settings": [
+        {
+          "id": "appKey",
+          "type": "text",
+          "label": {
+            "en": "Qingping App Key"
+          },
+          "hint": {
+            "en": "Create one on the Qingping Developer Platform."
+          },
+          "value": "",
+          "secure": true,
+          "required": true
+        },
+        {
+          "id": "appSecret",
+          "type": "text",
+          "label": {
+            "en": "Qingping App Secret"
+          },
+          "hint": {
+            "en": "This is only stored on your Homey."
+          },
+          "value": "",
+          "secure": true,
+          "required": true
+        }
+      ]
+    }
+  ]
+}
